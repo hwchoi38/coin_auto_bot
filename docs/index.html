@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Python으로 개발한 암호화폐 자동매매 봇의 기능과 백테스트 과정을 소개하는 포트폴리오입니다.">
+  <title>Coin Auto Bot | 프로젝트 포트폴리오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Coin Auto Bot 홈">
+      <span class="brand-mark">₿</span><span>COIN<span class="brand-muted">/</span>LAB</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#about">프로젝트</a>
+      <a href="#features">주요 기능</a>
+      <a href="#process">개발 과정</a>
+      <a href="#results">검증 결과</a>
+      <a class="nav-github" href="https://github.com/hwchoi38/coin_auto_bot" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> PYTHON PROJECT / 2026</p>
+        <h1>시장을 읽고,<br><span class="accent-text">규칙으로 검증하다.</span></h1>
+        <p class="hero-description">Python으로 만든 암호화폐 자동매매 봇 프로젝트입니다.<br>시세 수집부터 전략 연구, 모의매매와 백테스트까지의 과정을 기록했습니다.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#about">프로젝트 살펴보기 <span>↓</span></a>
+          <a class="button button-quiet" href="https://github.com/hwchoi38/coin_auto_bot" target="_blank" rel="noreferrer">소스 코드 보기 ↗</a>
+        </div>
+        <div class="hero-tags"><span>Python</span><span>Pandas</span><span>Bithumb API</span><span>Backtesting</span></div>
+      </div>
+      <div class="terminal-card" aria-label="봇 상태 예시 화면">
+        <div class="terminal-top"><div class="window-dots"><i></i><i></i><i></i></div><span>paper_trader · status</span><span class="live-label">PAPER MODE</span></div>
+        <div class="terminal-body">
+          <p class="terminal-comment"># 자동매매 봇 실행 상태 예시</p>
+          <p><span class="terminal-key">MARKET</span><span>USDT_KRW</span></p>
+          <p><span class="terminal-key">MODE</span><span class="terminal-green">PAPER</span></p>
+          <p><span class="terminal-key">STRATEGY</span><span>MA / Z-score research</span></p>
+          <div class="terminal-divider"></div>
+          <p><span class="terminal-key">SIGNAL</span><span class="signal-pill">HOLD</span></p>
+          <p><span class="terminal-key">RISK LIMIT</span><span>-3.0%</span></p>
+          <div class="terminal-bottom"><span class="terminal-comment">검증은 과거 데이터와 모의매매 기준으로 진행</span><span class="cursor"></span></div>
+        </div>
+      </div>
+      <div class="hero-index">01 <span>/ 06</span></div>
+    </section>
+
+    <section class="section-wrap about-section" id="about">
+      <div class="section-heading"><p class="eyebrow">01 — PROJECT OVERVIEW</p><h2>프로젝트 소개</h2></div>
+      <div class="about-grid">
+        <div><p class="lead">매매 아이디어를 코드로 만들고,<br>데이터로 확인하는 프로젝트</p></div>
+        <div class="about-text"><p>암호화폐 시장 데이터를 바탕으로 규칙 기반 매매 전략을 연구하고, 자동매매 프로그램의 구성 요소를 Python으로 구현했습니다. 단순히 매수·매도 신호를 만드는 데 그치지 않고, 수수료와 손실 제한을 고려해 전략을 검증하는 것을 목표로 합니다.</p><p>현재는 실거래 수익을 홍보하기보다, 모의매매와 과거 데이터 분석을 통해 전략의 동작과 한계를 확인하는 데 초점을 두고 있습니다.</p></div>
+      </div>
+      <div class="project-facts">
+        <article><span class="fact-number">01</span><h3>프로젝트</h3><p>Python 기반<br>암호화폐 자동매매 봇</p></article>
+        <article><span class="fact-number">02</span><h3>거래소 API</h3><p>Bithumb 시세 데이터<br>연동 및 활용</p></article>
+        <article><span class="fact-number">03</span><h3>검증 방식</h3><p>모의매매 · 백테스트<br>시간봉 데이터 분석</p></article>
+        <article><span class="fact-number">04</span><h3>개발 방향</h3><p>위험 관리와<br>안정적인 실행 구조</p></article>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="section-wrap">
+        <div class="section-heading"><p class="eyebrow">02 — CORE FEATURES</p><h2>주요 기능</h2><p class="section-intro">프로젝트 코드를 기능별로 나눠 관리하고 있습니다.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-icon">↗</span><p class="card-label">01 / DATA</p><h3>시세 데이터 수집</h3><p>Bithumb API 클라이언트로 마켓 데이터를 가져와 전략 분석과 백테스트에 활용합니다.</p><code>exchange/bithumb_client.py</code></article>
+          <article class="feature-card"><span class="feature-icon">⌁</span><p class="card-label">02 / STRATEGY</p><h3>매매 전략 연구</h3><p>이동평균 전략을 구현하고 Z-score 평균회귀 아이디어를 과거 데이터로 분석합니다.</p><code>strategy/moving_average.py</code></article>
+          <article class="feature-card"><span class="feature-icon">◈</span><p class="card-label">03 / RISK</p><h3>위험 관리</h3><p>손실 한도를 설정하고, 매매 과정에서 위험 관련 조건을 확인하도록 구성했습니다.</p><code>risk/risk_manager.py</code></article>
+          <article class="feature-card"><span class="feature-icon">▣</span><p class="card-label">04 / PAPER TRADE</p><h3>모의매매</h3><p>실제 주문 대신 가상 현금과 보유 수량을 사용해 매매 흐름을 확인합니다.</p><code>trader/paper_trader.py</code></article>
+          <article class="feature-card"><span class="feature-icon">⌕</span><p class="card-label">05 / BACKTEST</p><h3>백테스트와 분석</h3><p>과거 데이터에서 전략 신호와 성과를 살펴보고, 수수료와 손실 구간을 점검합니다.</p><code>backtest.py · hourly_research.py</code></article>
+          <article class="feature-card"><span class="feature-icon">≋</span><p class="card-label">06 / LOGGING</p><h3>로그와 실행 관리</h3><p>실행 기록을 남겨 신호, 주문 처리, 오류 상황을 추적할 수 있도록 구성했습니다.</p><code>utils/logger.py</code></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap stack-section" id="stack">
+      <div class="section-heading"><p class="eyebrow">03 — TECHNOLOGY</p><h2>사용 기술</h2></div>
+      <div class="stack-layout"><p class="lead">필요한 기술을 목적에 맞게<br>조합했습니다.</p><div class="stack-list"><span>Python</span><span>Pandas</span><span>REST API</span><span>Git</span><span>GitHub</span><span>CSV</span><span>Batch</span></div></div>
+      <p class="stack-note">Python으로 봇과 분석 스크립트를 작성하고, Git과 GitHub로 소스 코드를 관리합니다. 포트폴리오 웹은 HTML, CSS, JavaScript로 구성합니다.</p>
+    </section>
+
+    <section class="process-section" id="process">
+      <div class="section-wrap">
+        <div class="section-heading"><p class="eyebrow">04 — DEVELOPMENT PROCESS</p><h2>개발 과정</h2><p class="section-intro">계획 수립부터 결과 정리까지 단계별로 진행합니다.</p></div>
+        <div class="timeline">
+          <article><span class="timeline-step">01</span><div><p class="card-label">DATA & FOUNDATION</p><h3>데이터 수집과 기본 구조</h3><p>거래소 API 연결, 설정 파일과 모듈 구조를 정리하고 실행 로그를 구성했습니다.</p></div><span class="timeline-period">기초 구현</span></article>
+          <article><span class="timeline-step">02</span><div><p class="card-label">STRATEGY</p><h3>전략 구현과 연구</h3><p>이동평균 규칙을 구현하고 Z-score 기반 평균회귀 전략을 별도로 분석했습니다.</p></div><span class="timeline-period">전략 연구</span></article>
+          <article><span class="timeline-step">03</span><div><p class="card-label">PAPER & RISK</p><h3>모의매매와 위험 관리</h3><p>모의매매 흐름을 점검하고, 손실 한도와 수수료를 고려하는 구조를 마련했습니다.</p></div><span class="timeline-period">안전성 점검</span></article>
+          <article><span class="timeline-step">04</span><div><p class="card-label">BACKTEST & REVIEW</p><h3>백테스트와 결과 검토</h3><p>개발·검증·최종 구간으로 나눠 전략을 확인하고, 성능이 부족한 기준선도 기록합니다.</p></div><span class="timeline-period">검증 및 개선</span></article>
+        </div>
+        <div class="portfolio-schedule">
+          <p class="eyebrow">PORTFOLIO BUILD PLAN</p>
+          <div><span>09–10주차</span><p>기본 화면과 메뉴 구성</p></div>
+          <div><span>11–12주차</span><p>프로젝트 기능과 개발 환경 소개</p></div>
+          <div><span>13–14주차</span><p>백테스트 결과 정리와 화면 보완</p></div>
+          <div><span>15주차</span><p>GitHub Pages 배포 및 최종 점검</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap results-section" id="results">
+      <div class="section-heading"><p class="eyebrow">05 — BACKTEST & FINDINGS</p><h2>검증 결과와 배운 점</h2></div>
+      <div class="results-grid">
+        <div class="result-main"><span class="result-icon">↘</span><p class="card-label">RESEARCH FIRST</p><h3>수익률보다<br>검증 과정을 기록합니다.</h3><p>백테스트는 과거 데이터에서 전략을 평가하는 과정입니다. 결과가 좋지 않은 전략도 기록해 과최적화 가능성과 전략의 한계를 확인합니다.</p><a href="https://github.com/hwchoi38/coin_auto_bot" target="_blank" rel="noreferrer">분석 코드 확인하기 ↗</a></div>
+        <div class="result-side">
+          <article><span>01</span><div><h3>비용 반영</h3><p>수수료와 손실 구간을 함께 고려해 결과를 검토합니다.</p></div></article>
+          <article><span>02</span><div><h3>구간 분리</h3><p>개발, 검증, 최종 평가 구간을 나눠 반복 경향을 살펴봅니다.</p></div></article>
+          <article><span>03</span><div><h3>한계 기록</h3><p>기준 전략이 기대에 미치지 못한 결과도 다음 개선의 근거로 남깁니다.</p></div></article>
+          <div class="result-placeholder"><strong>실제 백테스트 수치 삽입 위치</strong><p>최종 보고서의 수익률, MDD, 거래 횟수 등을 확인한 후 여기에 업데이트하세요.</p></div>
+        </div>
+      </div>
+      <p class="disclaimer">※ 이 페이지의 내용은 프로젝트 소개 목적이며, 투자 권유나 미래 수익 보장을 의미하지 않습니다.</p>
+    </section>
+
+    <section class="future-section">
+      <div class="section-wrap future-layout"><div><p class="eyebrow">06 — NEXT STEPS</p><h2>앞으로의 개선 계획</h2></div><ul><li>전략별 성과 비교와 검증 절차 보완</li><li>모의매매 장기 실행 안정성 개선</li><li>로그와 백테스트 결과의 시각화</li><li>실행 오류 감지와 복구 흐름 점검</li></ul></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">₿</span><span>COIN<span class="brand-muted">/</span>LAB</span></a><p>Python Crypto Trading Bot · Project Portfolio</p><a href="https://github.com/hwchoi38/coin_auto_bot" target="_blank" rel="noreferrer">GitHub ↗</a></div><div class="section-wrap footer-bottom"><span>© 2026 Coin Auto Bot Project</span><a href="#home">맨 위로 ↑</a></div></footer>
+</body>
+</html>
