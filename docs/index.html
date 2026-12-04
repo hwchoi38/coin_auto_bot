@@ -19,7 +19,9 @@
     <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
     <nav class="main-nav" aria-label="주요 메뉴">
       <a href="#about">프로젝트</a>
+      <a href="#architecture">구조</a>
       <a href="#features">주요 기능</a>
+      <a href="#code">코드 예제</a>
       <a href="#process">개발 과정</a>
       <a href="#results">검증 결과</a>
       <a class="nav-github" href="https://github.com/hwchoi38/coin_auto_bot" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -44,14 +46,14 @@
           <p class="terminal-comment"># 자동매매 봇 실행 상태 예시</p>
           <p><span class="terminal-key">MARKET</span><span>USDT_KRW</span></p>
           <p><span class="terminal-key">MODE</span><span class="terminal-green">PAPER</span></p>
-          <p><span class="terminal-key">STRATEGY</span><span>MA / Z-score research</span></p>
+          <p><span class="terminal-key">STRATEGY</span><span>Z-score mean reversion</span></p>
           <div class="terminal-divider"></div>
           <p><span class="terminal-key">SIGNAL</span><span class="signal-pill">HOLD</span></p>
           <p><span class="terminal-key">RISK LIMIT</span><span>-3.0%</span></p>
           <div class="terminal-bottom"><span class="terminal-comment">검증은 과거 데이터와 모의매매 기준으로 진행</span><span class="cursor"></span></div>
         </div>
       </div>
-      <div class="hero-index">01 <span>/ 06</span></div>
+      <div class="hero-index">01 <span>/ 08</span></div>
     </section>
 
     <section class="section-wrap about-section" id="about">
@@ -68,12 +70,45 @@
       </div>
     </section>
 
+    <section class="architecture-section" id="architecture">
+      <div class="section-wrap">
+        <div class="section-heading"><p class="eyebrow">02 — PROJECT STRUCTURE</p><h2>프로젝트 구조와 실행 흐름</h2><p class="section-intro">main.py가 데이터 조회, 전략 판단, 위험 관리, 모의매매 모듈을 연결합니다.</p></div>
+        <div class="architecture-grid">
+          <article class="tree-panel">
+            <div class="panel-heading"><span>coin_auto_bot/</span><span>MODULE MAP</span></div>
+            <pre class="project-tree"><code>coin_auto_bot/
+├─ config/settings.py       설정값
+├─ exchange/bithumb_client.py  시세 조회
+├─ strategy/moving_average.py  Z-score 전략
+├─ risk/risk_manager.py        손실·청산 판단
+├─ trader/paper_trader.py      모의매매·계좌 기록
+├─ utils/                      로그·파일 관리
+├─ main.py                     모의매매 실행
+├─ backtest.py                 백테스트
+└─ hourly_research.py          시간봉 연구</code></pre>
+            <p class="tree-note">실행 진입점은 <code>main.py</code>이며, 연구·백테스트 파일은 실시간 모의매매 흐름과 분리해 관리합니다.</p>
+          </article>
+          <div class="flow-panel">
+            <div class="panel-heading"><span>main.py 실행 흐름</span><span>01 → 04</span></div>
+            <div class="flow-step"><span>01</span><div><strong>시세 조회</strong><small>BithumbClient · 완료 일봉과 현재가</small></div></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><span>02</span><div><strong>전략 신호 계산</strong><small>MovingAverageStrategy · BUY / SELL / HOLD</small></div></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><span>03</span><div><strong>위험 조건 확인</strong><small>RiskManager · 손절·트레일링·익절</small></div></div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step"><span>04</span><div><strong>모의매매 실행</strong><small>PaperTrader · 잔고와 거래 기록</small></div></div>
+          </div>
+        </div>
+        <div class="architecture-note"><strong>현재 실행 범위</strong><span>업로드한 main.py는 PAPER 모드만 허용합니다. 따라서 이 소개 페이지는 실거래가 진행 중인 것처럼 표현하지 않고 모의매매 흐름을 설명합니다.</span></div>
+      </div>
+    </section>
+
     <section class="features-section" id="features">
       <div class="section-wrap">
         <div class="section-heading"><p class="eyebrow">02 — CORE FEATURES</p><h2>주요 기능</h2><p class="section-intro">프로젝트 코드를 기능별로 나눠 관리하고 있습니다.</p></div>
         <div class="feature-grid">
           <article class="feature-card"><span class="feature-icon">↗</span><p class="card-label">01 / DATA</p><h3>시세 데이터 수집</h3><p>Bithumb API 클라이언트로 마켓 데이터를 가져와 전략 분석과 백테스트에 활용합니다.</p><code>exchange/bithumb_client.py</code></article>
-          <article class="feature-card"><span class="feature-icon">⌁</span><p class="card-label">02 / STRATEGY</p><h3>매매 전략 연구</h3><p>이동평균 전략을 구현하고 Z-score 평균회귀 아이디어를 과거 데이터로 분석합니다.</p><code>strategy/moving_average.py</code></article>
+          <article class="feature-card"><span class="feature-icon">⌁</span><p class="card-label">02 / STRATEGY</p><h3>Z-score 평균회귀 전략</h3><p>Z-score 진입·청산 기준에 추세와 비용 조건을 더해 매매 신호를 판단합니다.</p><code>strategy/moving_average.py</code></article>
           <article class="feature-card"><span class="feature-icon">◈</span><p class="card-label">03 / RISK</p><h3>위험 관리</h3><p>손실 한도를 설정하고, 매매 과정에서 위험 관련 조건을 확인하도록 구성했습니다.</p><code>risk/risk_manager.py</code></article>
           <article class="feature-card"><span class="feature-icon">▣</span><p class="card-label">04 / PAPER TRADE</p><h3>모의매매</h3><p>실제 주문 대신 가상 현금과 보유 수량을 사용해 매매 흐름을 확인합니다.</p><code>trader/paper_trader.py</code></article>
           <article class="feature-card"><span class="feature-icon">⌕</span><p class="card-label">05 / BACKTEST</p><h3>백테스트와 분석</h3><p>과거 데이터에서 전략 신호와 성과를 살펴보고, 수수료와 손실 구간을 점검합니다.</p><code>backtest.py · hourly_research.py</code></article>
@@ -82,18 +117,101 @@
       </div>
     </section>
 
+    <section class="code-section" id="code">
+      <div class="section-wrap">
+        <div class="section-heading"><p class="eyebrow">04 — CODE EXAMPLES</p><h2>실제 코드 예제와 핵심 함수</h2><p class="section-intro">업로드한 봇 소스에서 핵심 로직을 발췌해 역할과 적용 이유를 함께 정리했습니다.</p></div>
+        <div class="code-grid">
+          <article class="code-card">
+            <div class="code-card-head"><span>01 / DATA</span><code>exchange/bithumb_client.py</code></div>
+            <h3>진행 중인 일봉 제외</h3>
+            <p class="code-purpose">완료된 일봉만 전략 계산에 전달해 진행 중인 캔들로 신호가 흔들리는 것을 줄입니다.</p>
+            <pre><code>candles.sort(key=lambda item: item["timestamp"])
+
+today = datetime.now(self.timezone).date()
+closed = [
+    candle for candle in candles
+    if candle["_datetime"].date() &lt; today
+]
+
+if len(closed) &lt; count:
+    raise RuntimeError("완료 일봉 부족")</code></pre>
+            <p class="code-takeaway"><b>핵심 함수</b> <code>get_closed_daily_candles()</code>가 시간순 정렬, 오늘 데이터 제외, 데이터 수 확인을 담당합니다.</p>
+          </article>
+          <article class="code-card">
+            <div class="code-card-head"><span>02 / STRATEGY</span><code>strategy/moving_average.py</code></div>
+            <h3>Z-score와 추세 조건으로 신호 판단</h3>
+            <p class="code-purpose">진입 기준만 보지 않고 추세 허용 여부와 비용 반영 예상 수익률을 함께 확인합니다.</p>
+            <pre><code>if z_score &gt;= self.exit_z_score:
+    return "SELL", "청산 기준 충족"
+
+if z_score &gt; self.entry_z_score:
+    return "HOLD", "진입 기준 미도달"
+
+if not trend_allowed:
+    return "HOLD", "하락 추세로 매수 제한"
+
+if expected_return &lt; MIN_PROFIT_BUFFER:
+    return "HOLD", "최소 예상 수익률 미달"
+
+return "BUY", "매수 조건 충족"</code></pre>
+            <p class="code-takeaway"><b>핵심 함수</b> <code>_decide_signal()</code>이 BUY·SELL·HOLD와 판단 사유를 반환합니다. 파일명은 moving_average.py지만 현재 신호 판단은 Z-score 평균회귀 로직입니다.</p>
+          </article>
+          <article class="code-card">
+            <div class="code-card-head"><span>03 / RISK</span><code>risk/risk_manager.py</code></div>
+            <h3>손절 조건 우선 확인</h3>
+            <p class="code-purpose">수수료와 슬리피지를 반영한 수익률이 손실 한도에 도달하면 매도 행동을 반환합니다.</p>
+            <pre><code>profit_rate = self.calculate_profit_rate(
+    current_price,
+    usdt_balance,
+    invested_krw,
+)
+
+if profit_rate &lt;= -self.stop_loss_rate:
+    return self._result(
+        "SELL_STOP_LOSS",
+        "손절 기준에 도달했습니다.",
+        profit_rate,
+        trailing_rate,
+    )</code></pre>
+            <p class="code-takeaway"><b>핵심 함수</b> <code>decide_action()</code>이 전략 신호를 최종 행동으로 바꾸며, 업로드된 설정값을 사용합니다.</p>
+          </article>
+          <article class="code-card">
+            <div class="code-card-head"><span>04 / VALIDATION</span><code>backtest.py</code></div>
+            <h3>시간 순서로 검증 구간 분리</h3>
+            <p class="code-purpose">데이터를 섞지 않고 시간 순서대로 나눠 개발 구간에서 정한 기준을 이후 기간에 확인합니다.</p>
+            <pre><code>development_end = int(total_count * 0.70)
+validation_end = int(total_count * 0.85)
+
+development_df = test_df.iloc[:development_end].copy()
+validation_df = test_df.iloc[
+    development_end:validation_end
+].copy()
+final_test_df = test_df.iloc[validation_end:].copy()
+
+test_segments = [
+    ("개발 구간 70%", development_df),
+    ("검증 구간 15%", validation_df),
+    ("최종 시험 구간 15%", final_test_df),
+]</code></pre>
+            <p class="code-takeaway"><b>적용한 점</b> 70% / 15% / 15%로 분리하고 구간별 성과를 따로 출력해 검증합니다.</p>
+          </article>
+        </div>
+        <p class="code-footnote">※ 코드 예제는 실제 업로드된 파일에서 핵심 부분을 발췌해 설명용으로 간결하게 정리했습니다. 전체 코드는 GitHub 저장소에서 확인할 수 있습니다.</p>
+      </div>
+    </section>
+
     <section class="section-wrap stack-section" id="stack">
-      <div class="section-heading"><p class="eyebrow">03 — TECHNOLOGY</p><h2>사용 기술</h2></div>
+      <div class="section-heading"><p class="eyebrow">05 — TECHNOLOGY</p><h2>사용 기술</h2></div>
       <div class="stack-layout"><p class="lead">필요한 기술을 목적에 맞게<br>조합했습니다.</p><div class="stack-list"><span>Python</span><span>Pandas</span><span>REST API</span><span>Git</span><span>GitHub</span><span>CSV</span><span>Batch</span></div></div>
       <p class="stack-note">Python으로 봇과 분석 스크립트를 작성하고, Git과 GitHub로 소스 코드를 관리합니다. 포트폴리오 웹은 HTML, CSS, JavaScript로 구성합니다.</p>
     </section>
 
     <section class="process-section" id="process">
       <div class="section-wrap">
-        <div class="section-heading"><p class="eyebrow">04 — DEVELOPMENT PROCESS</p><h2>개발 과정</h2><p class="section-intro">계획 수립부터 결과 정리까지 단계별로 진행합니다.</p></div>
+        <div class="section-heading"><p class="eyebrow">06 — DEVELOPMENT PROCESS</p><h2>개발 과정</h2><p class="section-intro">계획 수립부터 결과 정리까지 단계별로 진행합니다.</p></div>
         <div class="timeline">
           <article><span class="timeline-step">01</span><div><p class="card-label">DATA & FOUNDATION</p><h3>데이터 수집과 기본 구조</h3><p>거래소 API 연결, 설정 파일과 모듈 구조를 정리하고 실행 로그를 구성했습니다.</p></div><span class="timeline-period">기초 구현</span></article>
-          <article><span class="timeline-step">02</span><div><p class="card-label">STRATEGY</p><h3>전략 구현과 연구</h3><p>이동평균 규칙을 구현하고 Z-score 기반 평균회귀 전략을 별도로 분석했습니다.</p></div><span class="timeline-period">전략 연구</span></article>
+          <article><span class="timeline-step">02</span><div><p class="card-label">STRATEGY</p><h3>전략 구현과 연구</h3><p>Z-score 진입·청산 기준에 추세와 예상 비용 조건을 반영하고, 시간봉 평균회귀 특성도 별도로 분석했습니다.</p></div><span class="timeline-period">전략 연구</span></article>
           <article><span class="timeline-step">03</span><div><p class="card-label">PAPER & RISK</p><h3>모의매매와 위험 관리</h3><p>모의매매 흐름을 점검하고, 손실 한도와 수수료를 고려하는 구조를 마련했습니다.</p></div><span class="timeline-period">안전성 점검</span></article>
           <article><span class="timeline-step">04</span><div><p class="card-label">BACKTEST & REVIEW</p><h3>백테스트와 결과 검토</h3><p>개발·검증·최종 구간으로 나눠 전략을 확인하고, 성능이 부족한 기준선도 기록합니다.</p></div><span class="timeline-period">검증 및 개선</span></article>
         </div>
@@ -108,7 +226,7 @@
     </section>
 
     <section class="section-wrap results-section" id="results">
-      <div class="section-heading"><p class="eyebrow">05 — BACKTEST & FINDINGS</p><h2>검증 결과와 배운 점</h2></div>
+      <div class="section-heading"><p class="eyebrow">07 — BACKTEST & FINDINGS</p><h2>검증 결과와 배운 점</h2></div>
       <div class="results-grid">
         <div class="result-main"><span class="result-icon">↘</span><p class="card-label">RESEARCH FIRST</p><h3>수익률보다<br>검증 과정을 기록합니다.</h3><p>백테스트는 과거 데이터에서 전략을 평가하는 과정입니다. 결과가 좋지 않은 전략도 기록해 과최적화 가능성과 전략의 한계를 확인합니다.</p><a href="https://github.com/hwchoi38/coin_auto_bot" target="_blank" rel="noreferrer">분석 코드 확인하기 ↗</a></div>
         <div class="result-side">
@@ -122,7 +240,7 @@
     </section>
 
     <section class="future-section">
-      <div class="section-wrap future-layout"><div><p class="eyebrow">06 — NEXT STEPS</p><h2>앞으로의 개선 계획</h2></div><ul><li>전략별 성과 비교와 검증 절차 보완</li><li>모의매매 장기 실행 안정성 개선</li><li>로그와 백테스트 결과의 시각화</li><li>실행 오류 감지와 복구 흐름 점검</li></ul></div>
+      <div class="section-wrap future-layout"><div><p class="eyebrow">08 — NEXT STEPS</p><h2>앞으로의 개선 계획</h2></div><ul><li>전략별 성과 비교와 검증 절차 보완</li><li>모의매매 장기 실행 안정성 개선</li><li>로그와 백테스트 결과의 시각화</li><li>실행 오류 감지와 복구 흐름 점검</li></ul></div>
     </section>
   </main>
 
